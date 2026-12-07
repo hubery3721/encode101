@@ -25,7 +25,7 @@ const messages = {
     ],
     tipFoot:
       'Wrong selection? <span class="btn-tag">↶ Undo</span> goes back one step and restores the selection too.',
-    tagline: 'See what your URL hides.',
+    tagline: 'See what your URL <em>hides</em>.',
     sub: 'Build nested URLs by encoding layer by layer, or paste one to see every nested layer and query parameter. Edit any value and it is re-encoded from the inside out.',
     placeholder: 'Paste a URL…',
     copy: 'Copy',
@@ -75,7 +75,7 @@ const messages = {
       '拼好后点 <span class="btn-tag">贴到解析区 →</span>，看分层对不对',
     ],
     tipFoot: '选错了？点 <span class="btn-tag">↶ 撤回</span> 回到上一步，选中的范围也会恢复',
-    tagline: '让复杂链接，一目了然。',
+    tagline: '让复杂链接，<em>一目了然</em>。',
     sub: '一层层编码拼出多层链接，或粘贴一个链接按层展开所有嵌套地址和参数。点值旁边的 ✎ 直接修改，会自动逐层重新编码。',
     placeholder: '粘贴一个链接…',
     copy: '复制',

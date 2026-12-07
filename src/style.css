@@ -1,53 +1,55 @@
 :root {
-  --bg: #f7f8fa;
+  --bg: #faf9f5;
   --surface: #ffffff;
-  --text: #1d2129;
-  --text-light: #6b7280;
-  --border: #e3e6eb;
-  --hover: rgba(0, 0, 0, 0.06);
-  --accent: #2f6fdb;
-  --accent-soft: rgba(47, 111, 219, 0.2);
-  --ok: #1e8e4e;
-  --danger: #d4380d;
-  --hl: #fff1b8;
+  --text: #141413;
+  --text-light: #73726c;
+  --border: #e8e6dc;
+  --hover: rgba(20, 20, 19, 0.06);
+  --accent: #c96442;
+  --accent-soft: rgba(201, 100, 66, 0.22);
+  --ok: #5f7a3a;
+  --danger: #b5432a;
+  --hl: #f6e3b4;
 
-  --l1: #2f6fdb;
-  --l1-bg: #eef4fe;
-  --l2: #1e8e4e;
-  --l2-bg: #ebf7f0;
-  --l3: #b86e00;
-  --l3-bg: #fdf3e3;
-  --l4: #8a4fd0;
-  --l4-bg: #f4eefc;
+  --l1: #c96442;
+  --l1-bg: #fbf0eb;
+  --l2: #6b7f4a;
+  --l2-bg: #f1f3ea;
+  --l3: #4f7fb0;
+  --l3-bg: #ecf2f8;
+  --l4: #8a6bb5;
+  --l4-bg: #f3eff8;
 
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
     sans-serif;
+  --serif: 'Iowan Old Style', Charter, 'Palatino Linotype', Georgia, 'Songti SC', 'STSong',
+    serif;
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111317;
-    --surface: #1a1d23;
-    --text: #e6e8eb;
-    --text-light: #9198a1;
-    --border: #2c313a;
+    --bg: #262624;
+    --surface: #30302e;
+    --text: #f5f4ee;
+    --text-light: #a6a39a;
+    --border: #44443f;
     --hover: rgba(255, 255, 255, 0.08);
-    --accent: #5b8fef;
-    --accent-soft: rgba(91, 143, 239, 0.25);
-    --ok: #4cc283;
-    --danger: #ff7a59;
-    --hl: #5c4a00;
+    --accent: #d97757;
+    --accent-soft: rgba(217, 119, 87, 0.28);
+    --ok: #9cb46f;
+    --danger: #e8806a;
+    --hl: #5a4718;
 
-    --l1: #5b8fef;
-    --l1-bg: #172235;
-    --l2: #3fae6f;
-    --l2-bg: #14271d;
-    --l3: #d99232;
-    --l3-bg: #2b2112;
-    --l4: #a77ae6;
-    --l4-bg: #241b33;
+    --l1: #d97757;
+    --l1-bg: #3a2c26;
+    --l2: #94a96c;
+    --l2-bg: #2e3227;
+    --l3: #7aa6d4;
+    --l3-bg: #28303a;
+    --l4: #ac90d6;
+    --l4-bg: #322c3c;
   }
 }
 
@@ -107,19 +109,20 @@ body {
   min-width: 0;
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--surface);
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04);
 }
 .panel-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 12px;
+  flex-direction: column;
+  gap: 4px;
 }
 .panel-head h2 {
   margin: 0;
-  font-size: 16px;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
 }
 .hint {
   margin: 0;

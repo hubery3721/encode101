@@ -42,8 +42,6 @@ import { t } from '../i18n'
 
 const emit = defineEmits<{ send: [value: string] }>()
 
-const SAMPLE =
-  'https://shop.example.com/activity?redirect=/pages/vip/index?track={"source":"banner"}&channel=push'
 const MAX_HISTORY = 50
 
 interface Snapshot {
@@ -53,7 +51,7 @@ interface Snapshot {
 }
 
 const encRef = ref<HTMLTextAreaElement>()
-const value = ref(SAMPLE)
+const value = ref('')
 const history = ref<Snapshot[]>([])
 
 const pushHistory = () => {

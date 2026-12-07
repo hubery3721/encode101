@@ -2,7 +2,14 @@
   <div class="page">
     <header class="top">
       <div class="brand">
-        <img src="/favicon.svg" alt="" width="28" height="28" />
+        <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="var(--accent)" />
+          <g fill="none" stroke="var(--bg)" stroke-width="2">
+            <rect x="6" y="8" width="20" height="16" rx="3.5" />
+            <rect x="10" y="12" width="12" height="8" rx="2.5" />
+          </g>
+          <rect x="14" y="15" width="4" height="2" rx="1" fill="var(--bg)" />
+        </svg>
         <span class="name">encode101</span>
       </div>
       <div class="lang">
@@ -12,7 +19,7 @@
     </header>
 
     <section class="hero">
-      <h1>{{ t.tagline }}</h1>
+      <h1 v-html="t.tagline"></h1>
       <p>{{ t.sub }}</p>
     </section>
 
@@ -77,7 +84,7 @@ const SAMPLE =
 
 const MAX_HISTORY = 50
 
-const input = ref(SAMPLE)
+const input = ref('')
 const parsed = computed(() => (input.value.trim() ? parseUrl(input.value) : null))
 
 // ---- edit a value, re-encode back into the URL ----
@@ -205,15 +212,27 @@ provide(EDIT_CTX, { editing, highlight, commit })
   color: #fff;
 }
 
+.hero {
+  padding: 8px 0 4px;
+}
 .hero h1 {
-  margin: 12px 0 8px;
-  font-size: clamp(26px, 5vw, 38px);
-  letter-spacing: -0.02em;
+  margin: 12px 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.hero h1 :deep(em) {
+  color: var(--accent);
+  font-style: italic;
 }
 .hero p {
+  max-width: 720px;
   margin: 0;
   color: var(--text-light);
-  font-size: 15px;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 
