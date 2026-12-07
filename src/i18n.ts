@@ -5,8 +5,28 @@ export type Lang = 'en' | 'zh'
 
 const messages = {
   en: {
+    encTitle: 'Encode / Decode',
+    encHint: 'Select part of the text to transform only that part',
+    encPlaceholder: 'Text to encode or decode',
+    encode: 'Encode',
+    decode: 'Decode',
+    sendToParser: 'Visualize →',
+    parseTitle: 'Visualize',
+    parseHint: 'Expanded automatically; click ✎ next to a value to edit it',
+    transformed: (type: 'encode' | 'decode', sel: boolean) =>
+      `${type === 'encode' ? 'Encoded' : 'Decoded'} ${sel ? 'the selection' : 'everything'}`,
+    stepUndone: 'Undid the last step',
+    sent: 'Sent to the visualizer',
+    tipTitle: 'Building a nested URL',
+    tipSteps: [
+      'Start from the <b>innermost</b> value: select it and click <span class="btn-tag">Encode</span>',
+      'Then select the value <b>one layer out</b> and click <span class="btn-tag">Encode</span> again, working outward',
+      'When done, click <span class="btn-tag">Visualize →</span> to check the layers',
+    ],
+    tipFoot:
+      'Wrong selection? <span class="btn-tag">↶ Undo</span> goes back one step and restores the selection too.',
     tagline: 'See what your URL hides.',
-    sub: 'Paste a URL to see every nested layer and query parameter. Edit any value and it is re-encoded layer by layer.',
+    sub: 'Build nested URLs by encoding layer by layer, or paste one to see every nested layer and query parameter. Edit any value and it is re-encoded from the inside out.',
     placeholder: 'Paste a URL…',
     copy: 'Copy',
     copied: 'Copied',
@@ -36,8 +56,27 @@ const messages = {
         : `Layer ${i.depth}: value of ${i.key} contains an unencoded ?, check that the following params belong to the layer you expect`,
   },
   zh: {
+    encTitle: 'URL 编码 / 解码',
+    encHint: '选中一段只处理选中部分',
+    encPlaceholder: '输入要编码或解码的内容',
+    encode: '编码',
+    decode: '解码',
+    sendToParser: '贴到解析区 →',
+    parseTitle: '链接可视化解析',
+    parseHint: '粘贴后自动拆开，点值旁边的 ✎ 可直接修改',
+    transformed: (type: 'encode' | 'decode', sel: boolean) =>
+      `已${type === 'encode' ? '编码' : '解码'}${sel ? '选中的部分' : '全部内容'}`,
+    stepUndone: '已撤回上一步',
+    sent: '已贴到解析区',
+    tipTitle: '拼多层链接小技巧',
+    tipSteps: [
+      '从<b>最里层</b>开始：选中某个参数的值，点 <span class="btn-tag">编码</span>',
+      '再选中<b>上一层</b>的值，再点 <span class="btn-tag">编码</span>，一层层往外',
+      '拼好后点 <span class="btn-tag">贴到解析区 →</span>，看分层对不对',
+    ],
+    tipFoot: '选错了？点 <span class="btn-tag">↶ 撤回</span> 回到上一步，选中的范围也会恢复',
     tagline: '让复杂链接，一目了然。',
-    sub: '粘贴一个链接，按层展开所有嵌套地址和参数。点值旁边的 ✎ 直接修改，会自动逐层重新编码。',
+    sub: '一层层编码拼出多层链接，或粘贴一个链接按层展开所有嵌套地址和参数。点值旁边的 ✎ 直接修改，会自动逐层重新编码。',
     placeholder: '粘贴一个链接…',
     copy: '复制',
     copied: '已复制',

@@ -16,33 +16,41 @@
       <p>{{ t.sub }}</p>
     </section>
 
-    <section class="panel">
-      <textarea
-        v-model="input"
-        class="code-input"
-        :class="{ flash }"
-        spellcheck="false"
-        :placeholder="t.placeholder"
-      ></textarea>
-      <div class="btns">
-        <button class="btn" :disabled="!input.trim()" @click="copy">{{ t.copy }}</button>
-        <button class="btn" :disabled="!history.length" @click="undo">{{ t.undo }}</button>
-        <button class="btn" @click="input = SAMPLE">{{ t.sample }}</button>
-        <button class="btn" @click="input = ''">{{ t.clear }}</button>
-      </div>
+    <div class="bench">
+      <EncodePanel @send="sendToParser" />
 
-      <div v-if="parsed" class="result">
-        <div class="status">
-          <template v-if="parsed.issues.length">
-            <span v-for="(w, i) in parsed.issues" :key="i" class="warn">{{ t.issue(w) }}</span>
-            <span class="edit-warn">{{ t.editWarn }}</span>
-          </template>
-          <span v-else class="ok">{{ t.ok(parsed.maxDepth) }}</span>
+      <section ref="parserRef" class="panel">
+        <div class="panel-head">
+          <h2>{{ t.parseTitle }}</h2>
+          <span class="hint">{{ t.parseHint }}</span>
         </div>
-        <LayerView :layer="parsed.root" />
-      </div>
-      <p v-else class="hint">{{ t.empty }}</p>
-    </section>
+        <textarea
+          v-model="input"
+          class="code-input"
+          :class="{ flash }"
+          spellcheck="false"
+          :placeholder="t.placeholder"
+        ></textarea>
+        <div class="btns">
+          <button class="btn" :disabled="!input.trim()" @click="copy">{{ t.copy }}</button>
+          <button class="btn" :disabled="!history.length" @click="undo">{{ t.undo }}</button>
+          <button class="btn" @click="input = SAMPLE">{{ t.sample }}</button>
+          <button class="btn" @click="input = ''">{{ t.clear }}</button>
+        </div>
+
+        <div v-if="parsed" class="result">
+          <div class="status">
+            <template v-if="parsed.issues.length">
+              <span v-for="(w, i) in parsed.issues" :key="i" class="warn">{{ t.issue(w) }}</span>
+              <span class="edit-warn">{{ t.editWarn }}</span>
+            </template>
+            <span v-else class="ok">{{ t.ok(parsed.maxDepth) }}</span>
+          </div>
+          <LayerView :layer="parsed.root" />
+        </div>
+        <p v-else class="hint">{{ t.empty }}</p>
+      </section>
+    </div>
 
     <footer class="foot">
       <span>🔒 {{ t.privacy }}</span>
@@ -58,9 +66,11 @@
 <script setup lang="ts">
 import { computed, provide, ref, watch } from 'vue'
 import LayerView from './components/LayerView.vue'
+import EncodePanel from './components/EncodePanel.vue'
 import { parseUrl, rebuild } from './core/parser'
 import { EDIT_CTX } from './core/editCtx'
 import { lang, setLang, t } from './i18n'
+import { notify, toast } from './notify'
 
 const SAMPLE =
   'myapp://webview?title=Spring%20Sale&url=https%3A%2F%2Fshop.example.com%2Factivity%3Fredirect%3D%252Fpages%252Fvip%252Findex%253Ftrack%253D%25257B%252522source%252522%25253A%252522banner%252522%25257D%26channel%3Dpush%26lang%3Den%23rules'
@@ -69,15 +79,6 @@ const MAX_HISTORY = 50
 
 const input = ref(SAMPLE)
 const parsed = computed(() => (input.value.trim() ? parseUrl(input.value) : null))
-
-// ---- toast ----
-const toast = ref<{ text: string; type: 'ok' | 'err' } | null>(null)
-let toastTimer: ReturnType<typeof setTimeout> | undefined
-const notify = (text: string, type: 'ok' | 'err' = 'ok') => {
-  toast.value = { text, type }
-  clearTimeout(toastTimer)
-  toastTimer = setTimeout(() => (toast.value = null), 2000)
-}
 
 // ---- edit a value, re-encode back into the URL ----
 const editing = ref<string | null>(null)
@@ -147,6 +148,15 @@ const copy = () => {
     .catch(() => notify(t.value.copyFailed, 'err'))
 }
 
+const parserRef = ref<HTMLElement>()
+const sendToParser = (value: string) => {
+  input.value = value
+  if (window.matchMedia('(max-width: 1000px)').matches) {
+    parserRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+  notify(t.value.sent)
+}
+
 provide(EDIT_CTX, { editing, highlight, commit })
 </script>
 
@@ -155,7 +165,7 @@ provide(EDIT_CTX, { editing, highlight, commit })
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: 920px;
+  max-width: 1280px;
   min-height: 100vh;
   margin: 0 auto;
   padding: 16px 16px 24px;
@@ -206,46 +216,19 @@ provide(EDIT_CTX, { editing, highlight, commit })
   font-size: 15px;
 }
 
-.panel {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-}
 
-.code-input {
-  width: 100%;
-  min-height: 110px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: 13px;
-  line-height: 1.6;
-  word-break: break-all;
-  resize: vertical;
-  outline: none;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.4s;
-}
-.code-input:focus {
-  border-color: var(--accent);
-}
-.code-input.flash {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
 
-.btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 1000px) {
+  .bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .result {
@@ -267,11 +250,6 @@ provide(EDIT_CTX, { editing, highlight, commit })
 }
 .edit-warn {
   color: var(--text-light);
-}
-.hint {
-  margin: 0;
-  color: var(--text-light);
-  font-size: 13px;
 }
 
 .foot {
